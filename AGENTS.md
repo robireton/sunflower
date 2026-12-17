@@ -10,8 +10,6 @@ There is no build, lint, or test command. To view the page, serve the repo over 
 npx http-server -p 1248 -c-1 # then open http://localhost:1248/sunflower.html
 ```
 
-Expect pre-existing 404s for `/favicon.ico` and `/apple-touch-icon.png` (referenced in the HTML but not in the repo).
-
 There is no test suite, but `sunflower.js` can be smoke-tested in Node: stub `globalThis.document`/`window` (with `requestAnimationFrame`, `performance.now`, and a fake 2D context) before importing the file, then dispatch fake events on the control elements.
 
 ## Structure
