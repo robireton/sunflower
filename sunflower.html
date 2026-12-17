@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <title>Sunflower · Rob Ireton</title>
@@ -8,19 +8,19 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png"><!-- 180×180 -->
 <link rel="stylesheet" type="text/css" href="sunflower.css">
-<script type="module" crossorigin="use-credentials" src="sunflower.js"></script>
+<script type="module" src="sunflower.js"></script>
 </head>
 <body>
   <article id="sunflower">
-    <canvas id="sunflower-canvas" width="580" height="580"></canvas>
+    <canvas id="sunflower-canvas" width="1280" height="1280"></canvas>
     <div id="controls">
-    <input id="controlStep" type="range" min="0" max="1" step="any" value="0.3819660113">
-    <div class="buttons">
-    <img id="controlBegin" src="media-skip-backward.svg" width="48" height="48" alt="beginning" title="move to beginning">
-    <img id="controlStart" src="media-playback-start.svg" width="48" height="48" alt="start"     title="start animation">
-    <img id="controlPause" src="media-playback-pause.svg" width="48" height="48" alt="pause"     title="pause animation">
-    <img id="controlEnd"   src="media-skip-forward.svg"   width="48" height="48" alt="end"       title="move to end">
-    </div>
+      <input id="controlStep" type="range" min="0" max="1" step="any" value="0.3819660113">
+      <div class="buttons">
+        <button type="button" id="controlBegin" aria-label="move to beginning" title="move to beginning"><img src="media-skip-backward.svg"  width="48" height="48" alt=""></button>
+        <button type="button" id="controlStart" aria-label="start animation"  title="start animation"><img src="media-playback-start.svg"  width="48" height="48" alt=""></button>
+        <button type="button" id="controlPause" aria-label="pause animation"  title="pause animation"><img src="media-playback-pause.svg"  width="48" height="48" alt=""></button>
+        <button type="button" id="controlEnd"   aria-label="move to end"      title="move to end"><img src="media-skip-forward.svg"    width="48" height="48" alt=""></button>
+      </div>
     </div>
   </article>
 </body>

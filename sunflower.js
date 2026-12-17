@@ -1,96 +1,10 @@
-'use strict'
-
-window.addEventListener('DOMContentLoaded', () => {
-  const controlStep = document.getElementById('controlStep')
-  const controlPause = document.getElementById('controlPause')
-  const controlStart = document.getElementById('controlStart')
-  const controlBegin = document.getElementById('controlBegin')
-  const controlEnd = document.getElementById('controlEnd')
-  const sunflower = new Sunflower(document.getElementById('sunflower-canvas'), 8)
-  const animationLength = 26000 // milliseconds
-  let animationFrameID
-
-  controlStep.addEventListener('input', event => {
-    sunflower.value = event.target.value
-    if (animationFrameID) {
-      window.cancelAnimationFrame(animationFrameID)
-      animationFrameID = undefined
-      startAnimation()
-    }
-  })
-
-  function startAnimation () {
-    const time0 = window.performance.now() - animationLength * controlStep.value
-
-    function drawFrame (timeStamp) {
-      const value = (timeStamp - time0) / animationLength
-      if (value <= 1) {
-        controlStep.value = value
-        sunflower.value = value
-        animationFrameID = window.requestAnimationFrame(drawFrame)
-      } else {
-        animationFrameID = undefined
-        controlPause.hidden = true
-        controlStart.hidden = false
-        controlStep.value = 1
-        sunflower.value = 1
-      }
-    }
-
-    animationFrameID = window.requestAnimationFrame(drawFrame)
-  }
-
-  controlStart.addEventListener('click', () => {
-    controlStart.hidden = true
-    controlPause.hidden = false
-    if (controlStep.value === 1) {
-      controlStep.value = 0
-      sunflower.value = 0
-    }
-    startAnimation()
-  })
-
-  controlPause.addEventListener('click', () => {
-    if (animationFrameID) {
-      window.cancelAnimationFrame(animationFrameID)
-      animationFrameID = undefined
-    }
-    controlPause.hidden = true
-    controlStart.hidden = false
-  })
-
-  controlBegin.addEventListener('click', () => {
-    controlStep.value = 0
-    sunflower.value = 0
-    if (animationFrameID) {
-      window.cancelAnimationFrame(animationFrameID)
-      animationFrameID = undefined
-      startAnimation()
-    }
-  })
-
-  controlEnd.addEventListener('click', () => {
-    if (animationFrameID) {
-      window.cancelAnimationFrame(animationFrameID)
-      animationFrameID = undefined
-    }
-    controlPause.hidden = true
-    controlStart.hidden = false
-    controlStep.value = 1
-    sunflower.value = 1
-  })
-
-  controlPause.hidden = true
-  sunflower.value = controlStep.value
-})
-
 class Sunflower {
   constructor (canvas, scale = 8) {
     const radius = Math.floor(0.94 * Math.min(canvas.width, canvas.height) / 2)
     this.φ_radians = Math.PI * (1 + Math.sqrt(5))
     this.canvas = canvas
     this.scale = scale
-    this.limit = Math.floor(Math.pow(radius / scale, 2))
+    this.limit = Math.floor((radius / scale) ** 2)
     this.step = 0
     this.ctx = canvas.getContext('2d')
   }
@@ -146,3 +60,85 @@ class Sunflower {
     this.ctx.restore()
   }
 }
+
+const controlStep = document.getElementById('controlStep')
+const controlPause = document.getElementById('controlPause')
+const controlStart = document.getElementById('controlStart')
+const controlBegin = document.getElementById('controlBegin')
+const controlEnd = document.getElementById('controlEnd')
+const sunflower = new Sunflower(document.getElementById('sunflower-canvas'), 8)
+const animationLength = 26000 // milliseconds
+let animationFrameID
+
+controlStep.addEventListener('input', event => {
+  sunflower.value = Number(event.target.value)
+  if (animationFrameID) {
+    window.cancelAnimationFrame(animationFrameID)
+    animationFrameID = undefined
+    startAnimation()
+  }
+})
+
+function startAnimation () {
+  const time0 = window.performance.now() - animationLength * Number(controlStep.value)
+
+  function drawFrame (timeStamp) {
+    const value = (timeStamp - time0) / animationLength
+    if (value <= 1) {
+      controlStep.value = value
+      sunflower.value = value
+      animationFrameID = window.requestAnimationFrame(drawFrame)
+    } else {
+      animationFrameID = undefined
+      controlPause.hidden = true
+      controlStart.hidden = false
+      controlStep.value = 1
+      sunflower.value = 1
+    }
+  }
+
+  animationFrameID = window.requestAnimationFrame(drawFrame)
+}
+
+controlStart.addEventListener('click', () => {
+  controlStart.hidden = true
+  controlPause.hidden = false
+  if (Number(controlStep.value) === 1) {
+    controlStep.value = 0
+    sunflower.value = 0
+  }
+  startAnimation()
+})
+
+controlPause.addEventListener('click', () => {
+  if (animationFrameID) {
+    window.cancelAnimationFrame(animationFrameID)
+    animationFrameID = undefined
+  }
+  controlPause.hidden = true
+  controlStart.hidden = false
+})
+
+controlBegin.addEventListener('click', () => {
+  controlStep.value = 0
+  sunflower.value = 0
+  if (animationFrameID) {
+    window.cancelAnimationFrame(animationFrameID)
+    animationFrameID = undefined
+    startAnimation()
+  }
+})
+
+controlEnd.addEventListener('click', () => {
+  if (animationFrameID) {
+    window.cancelAnimationFrame(animationFrameID)
+    animationFrameID = undefined
+  }
+  controlPause.hidden = true
+  controlStart.hidden = false
+  controlStep.value = 1
+  sunflower.value = 1
+})
+
+controlPause.hidden = true
+sunflower.value = Number(controlStep.value)

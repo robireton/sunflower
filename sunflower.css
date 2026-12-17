@@ -1,47 +1,81 @@
-#sunflower {
-    display: block;
+body {
     margin: 0;
-    padding: 0 0 2em 0;
-    text-align: center;
-    position: relative;
+    min-height: 100dvh;
+    display: flex;
+}
+
+/* Content-sized card: the canvas and controls set the height, so the
+   photo backdrop is cropped consistently at any viewport size.
+   margin: auto centers it and degrades safely when it overflows. */
+#sunflower {
+    width: min(100%, 40rem);
+    margin: auto;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     background-image: url('./3953239497_4f944903c3_o.jpg');
     background-repeat: no-repeat;
     background-position: center center;
+    background-size: cover;
 }
 
 #sunflower canvas {
-    margin: 2em auto 0 auto;
+    max-width: 100%;
+    height: auto;
+}
+
+#sunflower #controls {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 0 1em;
+    box-sizing: border-box; /* keep width: 100% inclusive of the padding */
 }
 
 #sunflower #controlStep {
-    text-align: center;
-    display: block;
-    margin: auto;
     width: 100%;
+    accent-color: #7C8635; /* matches the disc ring */
 }
 
 #sunflower .buttons {
     display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
     justify-content: space-between;
     text-align: center;
     margin: 1em auto;
     width: 62%;
 }
 
-#sunflower .buttons img {
+#sunflower .buttons button {
     padding: 0 6px;
     border: 1px solid rgba(0, 0, 0, 0.38);
     border-radius: 6px;
-    -moz-transition: border 0.33s ease-out, box-shadow 0.33s ease-out;
-    -webkit-transition: border 0.33s ease-out, box-shadow 0.33s ease-out;
+    background: transparent;
+    cursor: pointer;
     transition: border 0.33s ease-out, box-shadow 0.33s ease-out;
 }
 
-#sunflower .buttons img:hover {
+#sunflower .buttons button:hover {
     border: 1px solid rgba(0, 0, 0, 1);
     border-radius: 6px;
     box-shadow: 0 0 5px #93B778;
-    -moz-transition: border 0.33s ease-out, box-shadow 0.33s ease-out;
-    -webkit-transition: border 0.33s ease-out, box-shadow 0.33s ease-out;
     transition: border 0.33s ease-out, box-shadow 0.33s ease-out;
+}
+
+#sunflower .buttons button img {
+    display: block;
+}
+
+/* Photo credit, as on the 2012 version of this page.
+   In-flow flex item (not absolute) so it can never overlap the controls. */
+#sunflower::after {
+    content: '“Sunflowers” by Bill Reaves, 1972 · U.S. National Archives';
+    align-self: flex-end;
+    text-align: right;
+    margin: 0.5em 0.75em 0.6em;
+    font-size: small;
+    color: rgba(255, 255, 255, 0.85);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
 }
