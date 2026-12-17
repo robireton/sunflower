@@ -1,12 +1,23 @@
 class Sunflower {
-  constructor (canvas, scale = 8) {
-    const radius = Math.floor(0.94 * Math.min(canvas.width, canvas.height) / 2)
+  constructor (canvas, scale = 4) {
     this.φ_radians = Math.PI * (1 + Math.sqrt(5))
     this.canvas = canvas
-    this.scale = scale
-    this.limit = Math.floor((radius / scale) ** 2)
+    this.scale = scale // CSS px: seed size, stroke width, spiral spacing
+    this.logical = canvas.width // logical CSS px size (from the canvas attribute)
     this.step = 0
     this.ctx = canvas.getContext('2d')
+    this.resize()
+  }
+
+  // Size the bitmap to the device pixel ratio; the transform keeps all
+  // drawing in CSS px. Preserves the current step (growth position).
+  resize () {
+    const dpr = window.devicePixelRatio || 1
+    this.canvas.width = this.canvas.height = Math.round(this.logical * dpr)
+    this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+    const radius = Math.floor(0.94 * this.logical / 2)
+    this.limit = Math.floor((radius / this.scale) ** 2)
+    this.draw()
   }
 
   get value () {
@@ -20,8 +31,8 @@ class Sunflower {
 
   draw () {
     this.ctx.save()
-    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height)
-    this.ctx.translate(this.canvas.width / 2, this.canvas.height / 2)
+    this.ctx.clearRect(0, 0, this.logical, this.logical)
+    this.ctx.translate(this.logical / 2, this.logical / 2)
 
     this.ctx.fillStyle = '#DBC364'
     this.ctx.strokeStyle = '#7C8635'
@@ -66,7 +77,7 @@ const controlPause = document.getElementById('controlPause')
 const controlStart = document.getElementById('controlStart')
 const controlBegin = document.getElementById('controlBegin')
 const controlEnd = document.getElementById('controlEnd')
-const sunflower = new Sunflower(document.getElementById('sunflower-canvas'), 8)
+const sunflower = new Sunflower(document.getElementById('sunflower-canvas'), 4)
 const animationLength = 26000 // milliseconds
 let animationFrameID
 
@@ -142,3 +153,14 @@ controlEnd.addEventListener('click', () => {
 
 controlPause.hidden = true
 sunflower.value = Number(controlStep.value)
+
+// Re-render when the device pixel ratio changes (zoom, or moving the window
+// between monitors of different densities).
+let dprQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`)
+function onDprChange () {
+  dprQuery.removeEventListener('change', onDprChange)
+  sunflower.resize()
+  dprQuery = window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`)
+  dprQuery.addEventListener('change', onDprChange)
+}
+dprQuery.addEventListener('change', onDprChange)
